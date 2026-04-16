@@ -1,0 +1,33 @@
+# Podman Compose equivalent of docker-compose.yml
+version: '3'
+
+services:
+  backend:
+    image: dashboard-backend:latest
+    container_name: dashboard-backend
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+      DB_PATH: /data/dashboard.db
+      CORS_ORIGIN: http://localhost:3000
+      LOG_LEVEL: info
+    volumes:
+      - dashboard-data:/data
+    restart: unless-stopped
+
+  frontend:
+    image: dashboard-frontend:latest
+    container_name: dashboard-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5000/api
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+volumes:
+  dashboard-data:

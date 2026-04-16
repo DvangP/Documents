@@ -1,0 +1,64 @@
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.note-form input,
+.note-form textarea {
+  width: 100%;
+}
+
+.note-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.note-form button {
+  align-self: flex-end;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.note-item {
+  background-color: var(--color-bg);
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.note-header h3 {
+  margin: 0;
+  font-size: 14px;
+  flex: 1;
+  word-break: break-word;
+}
+
+.note-item p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.note-item small {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}

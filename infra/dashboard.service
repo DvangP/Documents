@@ -1,0 +1,17 @@
+[Unit]
+Description=Personal Dashboard Application
+After=network.target
+
+[Service]
+Type=simple
+User=dashboard
+WorkingDirectory=/opt/dashboard
+ExecStart=/usr/bin/docker-compose -f /opt/dashboard/docker-compose.yml up
+ExecStop=/usr/bin/docker-compose -f /opt/dashboard/docker-compose.yml down
+Restart=on-failure
+RestartSec=10
+
+Environment="PATH=/usr/local/bin:/usr/bin"
+
+[Install]
+WantedBy=multi-user.target

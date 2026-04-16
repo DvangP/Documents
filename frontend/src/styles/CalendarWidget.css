@@ -1,0 +1,142 @@
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.calendar-header button {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.calendar-header button:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.event-form input,
+.event-form textarea {
+  width: 100%;
+}
+
+.event-form textarea {
+  min-height: 60px;
+}
+
+.event-form button {
+  align-self: flex-end;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.day-header {
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 8px;
+  color: var(--color-text-secondary);
+}
+
+.calendar-day {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-day.empty {
+  border: none;
+  background-color: transparent;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.day-events {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.event-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.upcoming-events {
+  border-top: 1px solid var(--color-border);
+  padding-top: 15px;
+}
+
+.upcoming-events h4 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  background-color: var(--color-bg);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.event-info strong {
+  word-break: break-word;
+  margin-bottom: 2px;
+}
