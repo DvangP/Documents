@@ -1,6 +1,7 @@
 const { logger } = require('../utils/logger');
 
 function notFound(req, res) {
+  // Echo path and method to make debugging bad frontend routes easier.
   res.status(404).json({
     error: 'Not Found',
     path: req.path,
@@ -16,6 +17,7 @@ function errorHandler(err, req, res, next) {
 
   res.status(status).json({
     error: message,
+    // Stack traces are only exposed in development to avoid leaking internals in production.
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
   });
 }

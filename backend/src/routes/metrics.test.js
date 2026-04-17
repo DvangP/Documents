@@ -5,6 +5,7 @@ const app = require('../index');
 describe('Metrics Routes', () => {
   describe('GET /api/metrics', () => {
     it('should require authentication', async () => {
+      // The aggregate metrics endpoint is protected like the rest of the dashboard data.
       const res = await request(app).get('/api/metrics');
       expect(res.status).toBe(401);
     });
@@ -17,12 +18,12 @@ describe('Metrics Routes', () => {
     });
 
     it('should return CPU metrics with valid token', async () => {
-      // First register and login
+      // Register first so the route can be exercised with a valid auth token.
       const loginRes = await request(app)
         .post('/api/auth/register')
         .send({
           username: 'metricsuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       const token = loginRes.body.token;
@@ -32,6 +33,7 @@ describe('Metrics Routes', () => {
         .set('Authorization', `Bearer ${token}`);
 
       expect(res.status).toBe(200);
+      // Tests assert the response shape rather than exact values because metrics vary by host.
       expect(res.body.cores).toBeDefined();
       expect(res.body.usedPercentage).toBeDefined();
     });
@@ -43,7 +45,7 @@ describe('Metrics Routes', () => {
         .post('/api/auth/register')
         .send({
           username: 'memuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       const token = loginRes.body.token;

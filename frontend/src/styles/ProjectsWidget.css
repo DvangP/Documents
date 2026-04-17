@@ -1,0 +1,290 @@
+.projects-widget {
+  display: grid;
+  gap: 18px;
+}
+
+.projects-widget-header {
+  margin-bottom: 0;
+}
+
+.projects-subtitle {
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.projects-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.summary-item {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.summary-item span {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.summary-item strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+.projects-review-banner {
+  border: 1px solid var(--color-primary);
+  background: rgba(59, 130, 246, 0.08);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.project-form {
+  display: grid;
+  gap: 10px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.project-form textarea {
+  min-height: 70px;
+}
+
+.projects-toolbar {
+  display: grid;
+  gap: 12px;
+}
+
+.projects-view-switch,
+.projects-category-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.projects-view-btn,
+.projects-chip {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.projects-view-btn.active,
+.projects-chip.active {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.projects-inline-error {
+  color: var(--color-danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+.projects-table-wrap {
+  overflow-x: auto;
+}
+
+.projects-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.projects-table th,
+.projects-table td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.projects-table tr {
+  cursor: pointer;
+}
+
+.projects-table tr.selected {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.projects-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.board-column {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.board-column h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.board-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.board-card {
+  width: 100%;
+  text-align: left;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 9px;
+}
+
+.board-card p {
+  margin: 4px 0;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.board-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.board-empty {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.projects-calendar-view {
+  display: grid;
+  gap: 12px;
+}
+
+.calendar-group {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+.calendar-group h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.calendar-projects {
+  display: grid;
+  gap: 8px;
+}
+
+.calendar-project,
+.project-list-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-secondary);
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.projects-list-view {
+  display: grid;
+  gap: 8px;
+}
+
+.project-detail-panel {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+
+.project-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-detail-panel label {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.project-signals {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signal {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.signal.overdue {
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.signal.stalled {
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.signal.today {
+  color: var(--color-secondary);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+@media (max-width: 1200px) {
+  .projects-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .projects-summary,
+  .projects-board,
+  .project-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-project,
+  .project-list-item {
+    grid-template-columns: 1fr;
+  }
+}

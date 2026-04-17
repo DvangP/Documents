@@ -8,6 +8,7 @@ const router = express.Router();
 // GET all notes for user
 router.get('/', async (req, res) => {
   try {
+    // Scope every query by req.user.userId to prevent cross-user reads.
     const notes = await query(
       'SELECT id, title, content, created_at, updated_at FROM notes WHERE user_id = ? ORDER BY updated_at DESC',
       [req.user.userId]
@@ -82,6 +83,7 @@ router.put('/:id', async (req, res) => {
     const now = new Date().toISOString();
 
     await run(
+      // Preserve existing values when the client omits a field in a partial update.
       'UPDATE notes SET title = ?, content = ?, updated_at = ? WHERE id = ?',
       [title || note.title, content !== undefined ? content : note.content, now, req.params.id]
     );

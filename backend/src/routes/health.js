@@ -5,6 +5,7 @@ const { v4: uuidv4 } = require('uuid');
 const { logger } = require('../utils/logger');
 
 const router = express.Router();
+// Track app uptime from process start, which is different from full system uptime.
 const startTime = Date.now();
 
 // GET health status
@@ -13,7 +14,8 @@ router.get('/', async (req, res) => {
     const uptimeSeconds = Math.floor((Date.now() - startTime) / 1000);
     const osUptime = Math.floor(os.uptime());
 
-    // Log health check
+    // Every health probe is written to the database so the history route can show a simple uptime log.
+    // This is useful for diagnostics, but frequent load balancer checks can grow the table over time.
     const logId = uuidv4();
     await run(
       'INSERT INTO health_logs (id, uptime_seconds, timestamp) VALUES (?, ?, ?)',
@@ -41,6 +43,8 @@ router.get('/', async (req, res) => {
 // GET health history
 router.get('/history', async (req, res) => {
   try {
+    // The query string is passed directly to sqlite as the LIMIT value.
+    // sqlite will coerce it, but explicit numeric validation would be cleaner.
     const limit = req.query.limit || 100;
     const logs = await query(
       'SELECT * FROM health_logs ORDER BY timestamp DESC LIMIT ?',

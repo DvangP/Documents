@@ -1,0 +1,321 @@
+.focus-page {
+  display: grid;
+  gap: 24px;
+}
+
+.focus-hero,
+.focus-card {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.focus-hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  padding: 28px;
+}
+
+.focus-hero-copy h2 {
+  font-size: 30px;
+  margin: 8px 0 10px;
+}
+
+.focus-hero-copy p {
+  color: var(--color-text-secondary);
+  max-width: 62ch;
+}
+
+.focus-eyebrow,
+.focus-card-kicker {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.focus-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.focus-stat-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent), var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.focus-stat-card strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.focus-stat-label {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.focus-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.focus-column {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.focus-card {
+  padding: 24px;
+}
+
+.focus-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.focus-card-header h3 {
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.project-meta span,
+.timer-hint {
+  color: var(--color-text-secondary);
+}
+
+.mit-list,
+.project-list {
+  display: grid;
+  gap: 14px;
+}
+
+.mit-empty,
+.mit-error {
+  margin: 0;
+  color: var(--color-text-secondary);
+  padding: 12px 0;
+}
+
+.mit-error {
+  color: var(--color-danger);
+}
+
+.mit-item,
+.project-item {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background-color: var(--color-bg);
+}
+
+.mit-item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.mit-item.done .mit-text {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.mit-rank {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+}
+
+.project-item {
+  padding: 18px;
+}
+
+.project-top,
+.project-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.progress-track {
+  margin-top: 14px;
+  height: 10px;
+  background-color: var(--color-bg-secondary);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), #6fd0ff);
+}
+
+.project-item p {
+  margin: 12px 0 14px;
+}
+
+.project-item,
+.project-item p,
+.project-item .project-top strong,
+.project-item .project-meta span,
+.project-item .project-meta strong {
+  color: #fff;
+}
+
+.project-status {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.project-item-button {
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.2s;
+}
+
+.project-item-button:hover {
+  border-color: var(--color-primary);
+}
+
+.project-priority-high {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #f58b8b;
+}
+
+.project-priority-medium {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #ffc56a;
+}
+
+.project-priority-low {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #83d9bf;
+}
+
+.focus-project-section {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.focus-project-section h4 {
+  font-size: 14px;
+}
+
+.focus-mini-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.focus-mini-list button {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  padding: 8px 10px;
+  color: var(--color-text-secondary);
+}
+
+.focus-mini-list button strong {
+  color: var(--color-text);
+}
+
+.focus-mini-list.overdue button {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.timer-presets,
+.timer-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.timer-preset,
+.timer-btn {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s;
+}
+
+.timer-preset.active,
+.timer-btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.timer-display {
+  font-size: clamp(44px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 26px 0 12px;
+}
+
+.timer-hint {
+  margin-bottom: 18px;
+}
+
+.timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1200px) {
+  .focus-hero,
+  .focus-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .focus-hero,
+  .focus-card {
+    padding: 20px;
+  }
+
+  .focus-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mit-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .mit-rank {
+    order: 3;
+    grid-column: 2;
+  }
+
+  .project-top,
+  .project-meta {
+    flex-direction: column;
+  }
+}

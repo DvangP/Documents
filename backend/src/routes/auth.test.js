@@ -1,11 +1,10 @@
 // backend/src/routes/auth.test.js
 const request = require('supertest');
 const app = require('../index');
-const { get, run } = require('../database/db');
 
 describe('Authentication Routes', () => {
   afterAll(async () => {
-    // Cleanup
+    // Placeholder for teardown if tests start creating external resources later.
   });
 
   describe('POST /api/auth/register', () => {
@@ -14,10 +13,11 @@ describe('Authentication Routes', () => {
         .post('/api/auth/register')
         .send({
           username: 'testuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       expect(res.status).toBe(201);
+      // Register returns both a token and the normalized user payload.
       expect(res.body.token).toBeDefined();
       expect(res.body.user.username).toBe('testuser');
     });
@@ -27,14 +27,14 @@ describe('Authentication Routes', () => {
         .post('/api/auth/register')
         .send({
           username: 'dupuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       const res = await request(app)
         .post('/api/auth/register')
         .send({
           username: 'dupuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       expect(res.status).toBe(409);
@@ -50,17 +50,18 @@ describe('Authentication Routes', () => {
         });
 
       expect(res.status).toBe(400);
-      expect(res.body.error).toContain('at least 6 characters');
+      expect(res.body.error).toContain('at least 12 characters');
     });
   });
 
   describe('POST /api/auth/login', () => {
     beforeAll(async () => {
+      // Seed the account once so the login tests only exercise login behavior.
       await request(app)
         .post('/api/auth/register')
         .send({
           username: 'loginuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
     });
 
@@ -69,7 +70,7 @@ describe('Authentication Routes', () => {
         .post('/api/auth/login')
         .send({
           username: 'loginuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       expect(res.status).toBe(200);
@@ -86,6 +87,7 @@ describe('Authentication Routes', () => {
         });
 
       expect(res.status).toBe(401);
+      // The API intentionally uses the same message for all credential failures.
       expect(res.body.error).toBe('Invalid credentials');
     });
 
@@ -94,7 +96,7 @@ describe('Authentication Routes', () => {
         .post('/api/auth/login')
         .send({
           username: 'nonexistent',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
 
       expect(res.status).toBe(401);
@@ -105,11 +107,12 @@ describe('Authentication Routes', () => {
     let token;
 
     beforeAll(async () => {
+      // These tests use the raw token path instead of cookies to keep the request setup explicit.
       const res = await request(app)
         .post('/api/auth/register')
         .send({
           username: 'verifyuser',
-          password: 'testpass123',
+          password: 'testpass1234',
         });
       token = res.body.token;
     });
@@ -130,7 +133,7 @@ describe('Authentication Routes', () => {
         .set('Authorization', 'Bearer invalid.token.here');
 
       expect(res.status).toBe(401);
-      expect(res.body.valid).toBe(false);
+      expect(res.body.error).toBeDefined();
     });
   });
 });

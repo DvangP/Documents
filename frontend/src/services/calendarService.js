@@ -7,6 +7,7 @@ export const calendarService = {
   },
 
   async getRange(startDate, endDate) {
+    // The calendar widget uses a date-bounded query to keep month navigation lightweight.
     const response = await api.get(`/calendar/range/${startDate}/${endDate}`);
     return response.data;
   },

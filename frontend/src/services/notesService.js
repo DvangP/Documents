@@ -17,6 +17,7 @@ export const notesService = {
   },
 
   async update(id, title, content) {
+    // Notes currently use explicit fields instead of a generic patch object.
     const response = await api.put(`/notes/${id}`, { title, content });
     return response.data;
   },

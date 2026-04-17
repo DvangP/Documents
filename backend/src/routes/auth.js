@@ -1,14 +1,42 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
-const { generateToken } = require('../middleware/auth');
+const { generateToken, verifyToken, attachAuthCookie, clearAuthCookie } = require('../middleware/auth');
 const { get, run } = require('../database/db');
 const { logger } = require('../utils/logger');
+const { createRateLimiter } = require('../middleware/rateLimit');
 
 const router = express.Router();
+const MIN_PASSWORD_LENGTH = 12;
+// Rate limits are intentionally tighter on registration than token verification.
+const registrationLimiter = createRateLimiter({ windowMs: 60 * 60 * 1000, maxRequests: 5 });
+const loginLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 10 });
+const verifyLimiter = createRateLimiter({ windowMs: 5 * 60 * 1000, maxRequests: 30 });
+
+function isStrongPassword(password) {
+  // Keep the policy simple enough for users while still blocking trivial passwords.
+  return password.length >= MIN_PASSWORD_LENGTH
+    && /[A-Za-z]/.test(password)
+    && /\d/.test(password);
+}
+
+async function isRegistrationEnabled() {
+  const countRow = await get('SELECT COUNT(*) AS count FROM users');
+  // First-run bootstrap is allowed automatically so the app can create its first account.
+  return process.env.ALLOW_REGISTRATION === 'true' || !countRow || countRow.count === 0;
+}
+
+router.get('/settings', async (req, res) => {
+  try {
+    res.json({ registrationEnabled: await isRegistrationEnabled() });
+  } catch (error) {
+    logger.error('Auth settings error:', error);
+    res.status(500).json({ error: 'Failed to fetch auth settings' });
+  }
+});
 
 // Register
-router.post('/register', async (req, res) => {
+router.post('/register', registrationLimiter, async (req, res) => {
   try {
     const { username, password } = req.body;
 
@@ -16,11 +44,17 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ error: 'Username and password required' });
     }
 
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    if (!(await isRegistrationEnabled())) {
+      return res.status(403).json({ error: 'Registration is currently disabled' });
     }
 
-    // Check if user exists
+    if (!isStrongPassword(password)) {
+      return res.status(400).json({
+        error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters and include letters and numbers`,
+      });
+    }
+
+    // Enforce unique usernames before spending time hashing the password.
     const existing = await get('SELECT id FROM users WHERE username = ?', [username]);
     if (existing) {
       return res.status(409).json({ error: 'User already exists' });
@@ -35,10 +69,12 @@ router.post('/register', async (req, res) => {
     );
 
     const token = generateToken(userId, username, 'user');
+    attachAuthCookie(res, token);
 
     logger.info(`User registered: ${username}`);
     res.status(201).json({
       message: 'User registered successfully',
+      // The token is returned for compatibility, although the browser session uses the cookie.
       token,
       user: { userId, username, role: 'user' },
     });
@@ -49,7 +85,7 @@ router.post('/register', async (req, res) => {
 });
 
 // Login
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimiter, async (req, res) => {
   try {
     const { username, password } = req.body;
 
@@ -70,10 +106,12 @@ router.post('/login', async (req, res) => {
     }
 
     const token = generateToken(user.id, user.username, user.role);
+    attachAuthCookie(res, token);
 
     logger.info(`User logged in: ${username}`);
     res.json({
       message: 'Login successful',
+      // This mirrors register() so the frontend receives a consistent response shape.
       token,
       user: {
         userId: user.id,
@@ -88,22 +126,15 @@ router.post('/login', async (req, res) => {
 });
 
 // Verify token
-router.post('/verify', (req, res) => {
-  const authHeader = req.headers.authorization;
+router.post('/verify', verifyLimiter, verifyToken, (req, res) => {
+  // verifyToken has already parsed and validated the session at this point.
+  res.json({ valid: true, user: req.user });
+});
 
-  if (!authHeader) {
-    return res.status(401).json({ valid: false, error: 'No token provided' });
-  }
-
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader;
-
-  try {
-    const jwt = require('jsonwebtoken');
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
-    res.json({ valid: true, user: decoded });
-  } catch (error) {
-    res.status(401).json({ valid: false, error: 'Invalid token' });
-  }
+router.post('/logout', (req, res) => {
+  // Logout is stateless here: clearing the cookie is enough because tokens are not server-tracked.
+  clearAuthCookie(res);
+  res.json({ message: 'Logout successful' });
 });
 
 module.exports = router;

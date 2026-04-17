@@ -71,7 +71,7 @@ sudo certbot certonly --standalone -d yourdomain.com
 If using a commercial certificate:
 
 1. Obtain cert.pem and key.pem from your provider
-2. Place them in `infra/ssl/`
+2. Place them in an external directory such as `/home/devang/Documents/personal-dashboard-secrets/ssl/`
 3. Restart Nginx: `docker-compose restart nginx-proxy`
 
 ## 🔒 Security Checklist
@@ -79,18 +79,16 @@ If using a commercial certificate:
 - [x] SSL/TLS enabled
 - [x] Security headers configured
 - [x] HTTP → HTTPS redirect
-- [ ] Change JWT_SECRET in docker-compose.yml
-- [ ] Update CORS_ORIGIN if needed
+- [x] Use external `JWT_SECRET` via `.env`
+- [ ] Update `CORS_ORIGINS` if needed
 - [ ] Restrict firewall to authorized IPs
 - [ ] Setup regular database backups
 - [ ] Monitor logs: `docker-compose logs -f`
 
 ### Change JWT Secret (Important!)
 ```bash
-# Edit docker-compose.yml and change:
-JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
-# To something random:
-JWT_SECRET: $(openssl rand -base64 32)
+# Update .env with a strong random value:
+JWT_SECRET=$(openssl rand -base64 32)
 
 # Then restart:
 docker-compose restart backend
@@ -138,7 +136,7 @@ docker-compose logs -f backend
 docker-compose logs -f frontend
 
 # Check SSL certificate details
-openssl x509 -in ./infra/ssl/cert.pem -text -noout
+openssl x509 -in /home/devang/Documents/personal-dashboard-secrets/ssl/cert.pem -text -noout
 ```
 
 ## 🔄 Update Reverse Proxy Config
@@ -200,8 +198,8 @@ sudo systemctl stop apache2  # or nginx, etc
 |------|---------|
 | `docker-compose.yml` | Service definitions with Nginx proxy |
 | `infra/nginx-reverse-proxy-ssl.conf` | Nginx SSL configuration |
-| `infra/ssl/cert.pem` | SSL certificate |
-| `infra/ssl/key.pem` | SSL private key |
+| `/home/devang/Documents/personal-dashboard-secrets/ssl/cert.pem` | SSL certificate |
+| `/home/devang/Documents/personal-dashboard-secrets/ssl/key.pem` | SSL private key |
 | `scripts/generate-ssl-certs.sh` | Generate self-signed certs |
 | `scripts/setup-letsencrypt.sh` | Setup Let's Encrypt |
 

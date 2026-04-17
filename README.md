@@ -4,12 +4,12 @@ A secure, production-quality personal dashboard application running locally on L
 
 ## 🎯 Features
 
-- **System Metrics**: Real-time CPU, memory, disk, network monitoring
+- **System Metrics**: Real-time CPU, memory, and disk monitoring
 - **Notes Widget**: Quick notes with timestamps
 - **Todo List**: Task management with priority and due dates
 - **Calendar**: Local event management
 - **Health Monitoring**: Application uptime and status tracking
-- **Authentication**: JWT-based local authentication
+- **Authentication**: HttpOnly cookie-backed session auth with JWT validation
 - **Dark/Light Mode**: Theme toggle for comfortable viewing
 - **Responsive Design**: Works on desktop and mobile
 - **Containerized**: Docker & Podman support
@@ -49,20 +49,22 @@ chmod +x scripts/*.sh
 
 Once running:
 
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:5000/api
-- **Health Check**: http://localhost:5000/health
+- **Dashboard**: https://localhost
+- **Backend Health Check**: http://localhost/health
+- **API**: https://localhost/api
 
-## 🔐 Default Credentials
+## 🧭 Architecture
 
-First login automatically registers a user. Use any username/password:
+For a full system design overview (runtime topology, auth flow, data flow, deployment, and security boundaries), see:
 
-```
-Username: admin
-Password: admin123
-```
+- [ARCHITECTURE.md](/home/devang/Documents/personal-dashboard/ARCHITECTURE.md)
 
-(These are examples - set your own on first login)
+## 🔐 First Login
+
+On a fresh database, registration is available only for the first user bootstrap.
+After the first account is created, open registration is disabled unless you explicitly re-enable it in the environment.
+
+Use a strong password with at least 12 characters and both letters and numbers.
 
 ## 📦 Project Structure
 
@@ -590,10 +592,11 @@ Future enhancements:
 - [ ] Weather widget
 - [ ] Custom API integrations
 
+
 ---
 
 **Version**: 1.0.0  
 **Last Updated**: 2024-01-15  
-**Maintainer**: Your Name
+**Maintainer**: Devang Patel
 
 Happy dashboarding! 🎉

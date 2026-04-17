@@ -1,14 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { authService } from '../services/authService';
 import '../styles/Login.css';
 import { LogIn, UserPlus } from 'lucide-react';
 
 export default function Login({ onLogin }) {
   const [isLogin, setIsLogin] = useState(true);
+  const [registrationEnabled, setRegistrationEnabled] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchSettings = async () => {
+      try {
+        // Registration is feature-flagged by the backend so the UI reflects server policy.
+        const settings = await authService.getSettings();
+        setRegistrationEnabled(Boolean(settings.registrationEnabled));
+      } catch (err) {
+        // Default closed if the settings call fails.
+        setRegistrationEnabled(false);
+      }
+    };
+
+    fetchSettings();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,7 +39,8 @@ export default function Login({ onLogin }) {
         response = await authService.register(username, password);
       }
 
-      onLogin(response.token, response.user);
+      // Auth state lives in App; this component only collects credentials and displays errors.
+      onLogin(response.user);
     } catch (err) {
       setError(err.response?.data?.error || 'An error occurred');
     } finally {
@@ -35,7 +52,7 @@ export default function Login({ onLogin }) {
     <div className="login-container">
       <div className="login-card">
         <div className="login-header">
-          <h1>Dashboard</h1>
+          <h1>sunny</h1>
           <p>Personal Dashboard</p>
         </div>
 
@@ -79,21 +96,23 @@ export default function Login({ onLogin }) {
           </button>
         </form>
 
-        <div className="login-footer">
-          <p>
-            {isLogin ? "Don't have an account?" : 'Already have an account?'}
-            <button
-              type="button"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setError('');
-              }}
-              className="btn-link"
-            >
-              {isLogin ? 'Register' : 'Login'}
-            </button>
-          </p>
-        </div>
+        {registrationEnabled && (
+          <div className="login-footer">
+            <p>
+              {isLogin ? "Don't have an account?" : 'Already have an account?'}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLogin(!isLogin);
+                  setError('');
+                }}
+                className="btn-link"
+              >
+                {isLogin ? 'Register' : 'Login'}
+              </button>
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

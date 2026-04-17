@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { calendarService } from '../services/calendarService';
 import '../styles/CalendarWidget.css';
 import { Plus, X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -16,12 +16,9 @@ export default function CalendarWidget() {
     duration_minutes: 60,
   });
 
-  useEffect(() => {
-    fetchEvents();
-  }, [currentDate]);
-
-  const fetchEvents = async () => {
+  const fetchEvents = useCallback(async () => {
     try {
+      // Fetch one month at a time because the widget only renders the active month.
       const startDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1)
         .toISOString()
         .split('T')[0];
@@ -36,7 +33,11 @@ export default function CalendarWidget() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentDate]);
+
+  useEffect(() => {
+    fetchEvents();
+  }, [fetchEvents]);
 
   const handleCreate = async (e) => {
     e.preventDefault();
@@ -137,6 +138,7 @@ export default function CalendarWidget() {
         {Array.from({ length: daysInMonth }).map((_, i) => {
           const day = i + 1;
           const dateStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          // This per-day filter is simple and fine for small datasets, but could get expensive with many events.
           const dayEvents = events.filter((e) => e.date === dateStr);
 
           return (

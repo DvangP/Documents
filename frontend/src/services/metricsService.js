@@ -2,6 +2,7 @@ import api from './api';
 
 export const metricsService = {
   async getAll() {
+    // The widget mainly uses this aggregate endpoint so all metrics share one polling request.
     const response = await api.get('/metrics');
     return response.data;
   },
@@ -18,11 +19,6 @@ export const metricsService = {
 
   async getDisk() {
     const response = await api.get('/metrics/disk');
-    return response.data;
-  },
-
-  async getNetwork() {
-    const response = await api.get('/metrics/network');
     return response.data;
   },
 };

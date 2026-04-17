@@ -11,19 +11,16 @@ function App() {
 
   useEffect(() => {
     const checkAuth = async () => {
-      const token = localStorage.getItem('token');
-      if (token) {
-        try {
-          const verified = await authService.verifyToken(token);
-          if (verified) {
-            setIsAuthenticated(true);
-            setUser(verified);
-          } else {
-            localStorage.removeItem('token');
-          }
-        } catch (error) {
-          localStorage.removeItem('token');
+      try {
+        // On reload, ask the backend to validate the session cookie before rendering the dashboard.
+        const verified = await authService.verifyToken();
+        if (verified) {
+          setIsAuthenticated(true);
+          setUser(verified);
         }
+      } catch (error) {
+        setIsAuthenticated(false);
+        setUser(null);
       }
       setLoading(false);
     };
@@ -31,14 +28,18 @@ function App() {
     checkAuth();
   }, []);
 
-  const handleLogin = (token, userData) => {
-    localStorage.setItem('token', token);
+  const handleLogin = (userData) => {
+    // Login/Register both return the user payload, so the app can update state the same way.
     setIsAuthenticated(true);
     setUser(userData);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
+  const handleLogout = async () => {
+    try {
+      await authService.logout();
+    } catch (error) {
+      // Clear local auth state even if the network request fails.
+    }
     setIsAuthenticated(false);
     setUser(null);
   };

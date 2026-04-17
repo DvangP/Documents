@@ -8,8 +8,18 @@ const router = express.Router();
 // GET all todos for user
 router.get('/', async (req, res) => {
   try {
+    // Show all incomplete todos plus completed items finished today.
+    // Completed work older than the current day remains in the DB but is hidden from active views.
     const todos = await query(
-      'SELECT * FROM todos WHERE user_id = ? ORDER BY due_date ASC, created_at DESC',
+      `SELECT *
+       FROM todos
+       WHERE user_id = ?
+         AND (
+           completed = 0
+           OR completed_at IS NULL
+           OR datetime(completed_at) >= datetime('now', 'localtime', 'start of day')
+         )
+       ORDER BY completed ASC, due_date ASC, created_at DESC`,
       [req.user.userId]
     );
     res.json(todos);
@@ -51,8 +61,10 @@ router.post('/', async (req, res) => {
     const now = new Date().toISOString();
 
     await run(
-      'INSERT INTO todos (id, user_id, title, description, priority, due_date, completed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [id, req.user.userId, title, description || '', priority || 'medium', due_date || null, 0, now, now]
+      `INSERT INTO todos
+       (id, user_id, title, description, completed, completed_at, priority, due_date, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, req.user.userId, title, description || '', 0, null, priority || 'medium', due_date || null, now, now]
     );
 
     const todo = await get('SELECT * FROM todos WHERE id = ?', [id]);
@@ -81,12 +93,21 @@ router.put('/:id', async (req, res) => {
 
     const now = new Date().toISOString();
 
+    const nextCompleted = completed !== undefined ? (completed ? 1 : 0) : todo.completed;
+    const nextCompletedAt = nextCompleted
+      ? (todo.completed ? (todo.completed_at || now) : now)
+      : null;
+
     await run(
-      'UPDATE todos SET title = ?, description = ?, completed = ?, priority = ?, due_date = ?, updated_at = ? WHERE id = ?',
+      // Convert booleans to sqlite-friendly integers while preserving partial updates.
+      `UPDATE todos
+       SET title = ?, description = ?, completed = ?, completed_at = ?, priority = ?, due_date = ?, updated_at = ?
+       WHERE id = ?`,
       [
         title || todo.title,
         description !== undefined ? description : todo.description,
-        completed !== undefined ? (completed ? 1 : 0) : todo.completed,
+        nextCompleted,
+        nextCompletedAt,
         priority || todo.priority,
         due_date || todo.due_date,
         now,

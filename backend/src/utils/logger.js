@@ -32,6 +32,7 @@ function log(level, message, data = null) {
   const prefix = `${color}[${timestamp}] [${level.toUpperCase()}]${reset}`;
 
   if (data) {
+    // Pass structured data separately so Node prints objects without manual JSON stringifying.
     console.log(`${prefix} ${message}`, data);
   } else {
     console.log(`${prefix} ${message}`);

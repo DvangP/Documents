@@ -50,6 +50,7 @@ export default function TodosWidget() {
 
   const handleToggle = async (todo) => {
     try {
+      // The backend accepts partial updates, so only the completed flag needs to be sent here.
       await todosService.update(todo.id, { completed: !todo.completed });
       await fetchTodos();
     } catch (error) {
@@ -66,6 +67,7 @@ export default function TodosWidget() {
     }
   };
 
+  // Derive the badge count from current state so it stays in sync with the rendered list.
   const pendingCount = todos.filter((t) => !t.completed).length;
 
   return (

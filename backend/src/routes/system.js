@@ -7,6 +7,7 @@ const router = express.Router();
 // GET system information
 router.get('/', (req, res) => {
   try {
+    // This route is intentionally broad because it powers a host/system overview panel.
     const systemInfo = {
       hostname: os.hostname(),
       platform: os.platform(),
@@ -24,6 +25,7 @@ router.get('/', (req, res) => {
       timestamp: new Date().toISOString(),
     };
 
+    // The route is protected in index.js because this payload is useful for host reconnaissance.
     res.json(systemInfo);
   } catch (error) {
     logger.error('System info error:', error);

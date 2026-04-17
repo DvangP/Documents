@@ -17,6 +17,7 @@ export const todosService = {
   },
 
   async update(id, data) {
+    // Todos support partial updates, so callers can send only the fields they changed.
     const response = await api.put(`/todos/${id}`, data);
     return response.data;
   },

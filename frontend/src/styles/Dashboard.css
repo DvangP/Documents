@@ -25,6 +25,32 @@
   font-size: 14px;
 }
 
+.dashboard-tabs {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.dashboard-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.dashboard-tab:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.dashboard-tab.active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
 .header-right {
   display: flex;
   gap: 15px;
@@ -73,6 +99,10 @@
   grid-column: span 2;
 }
 
+.dashboard-page {
+  display: grid;
+}
+
 @media (max-width: 1200px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -86,6 +116,10 @@
     flex-direction: column;
     gap: 15px;
     align-items: flex-start;
+  }
+
+  .header-left {
+    width: 100%;
   }
 
   .header-right {

@@ -8,6 +8,7 @@ const router = express.Router();
 // GET all calendar events for user
 router.get('/', async (req, res) => {
   try {
+    // The dashboard expects chronological results for the event list and month view.
     const events = await query(
       'SELECT * FROM calendar_events WHERE user_id = ? ORDER BY date ASC, time ASC',
       [req.user.userId]
@@ -23,6 +24,7 @@ router.get('/', async (req, res) => {
 router.get('/range/:startDate/:endDate', async (req, res) => {
   try {
     const { startDate, endDate } = req.params;
+    // Range queries keep the monthly calendar fetch small instead of loading the full table.
     const events = await query(
       'SELECT * FROM calendar_events WHERE user_id = ? AND date BETWEEN ? AND ? ORDER BY date ASC, time ASC',
       [req.user.userId, startDate, endDate]
@@ -97,6 +99,7 @@ router.put('/:id', async (req, res) => {
     const now = new Date().toISOString();
 
     await run(
+      // Preserve existing fields so the frontend can send partial event edits later if needed.
       'UPDATE calendar_events SET title = ?, description = ?, date = ?, time = ?, duration_minutes = ?, updated_at = ? WHERE id = ?',
       [
         title || event.title,
